@@ -868,7 +868,7 @@ src="https://www.facebook.com/tr?id=1425273366108425&ev=PageView&noscript=1"
 
 <script>
 (function(){
-  /* Preserva UTMs do anúncio no link do checkout + dispara InitiateCheckout */
+  /* Preserva UTMs do anúncio no link do checkout + registra o clique (CheckoutClick) */
   var params = new URLSearchParams(window.location.search);
   var keep = [];
   params.forEach(function(v,k){ if(k.indexOf('utm_')===0 || k==='fbclid') keep.push(k+'='+encodeURIComponent(v)); });
@@ -877,7 +877,7 @@ src="https://www.facebook.com/tr?id=1425273366108425&ev=PageView&noscript=1"
       a.href = a.href + (a.href.indexOf('?')>-1 ? '&' : '?') + keep.join('&');
     }
     a.addEventListener('click', function(){
-      if(window.fbq){ fbq('track','InitiateCheckout',{value:37,currency:'BRL',content_name:'Uma Meta, 12 Semanas'}); }
+      if(window.fbq){ fbq('trackCustom','CheckoutClick',{value:37,currency:'BRL',content_name:'Uma Meta, 12 Semanas'}); }
     });
   });
 
